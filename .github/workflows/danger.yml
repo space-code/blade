@@ -15,14 +15,16 @@ jobs:
       - name: ruby setup
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.1.4
+          ruby-version: 4.0.9
           bundler-cache: true
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Setup gems
         run: |
           gem install bundler
-          bundle install --clean --path vendor/bundle
+          bundle config set clean true
+          bundle config set path 'vendor/bundle'
+          bundle install
       - name: danger
         env:
           
